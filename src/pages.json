@@ -236,5 +236,19 @@
    "title": "Kerjaya | Ship Your Cart",
    "description": "Kerja jarak jauh di Malaysia bersama Ship Your Cart: sumber produk, pemasaran antarabangsa dan perhubungan awam. Terbuka kepada rakyat Malaysia."
   }
+ },
+ "plastic-materials": {
+  "en": {
+   "title": "Plastic Raw Materials from China | Ship Your Cart",
+   "description": "Recycled PP & PE granules, filler and functional masterbatch and calcium carbonate powder at factory prices, shipped to your factory by Ship Your Cart."
+  },
+  "ar": {
+   "title": "مواد خام بلاستيكية من الصين | Ship Your Cart",
+   "description": "حبيبات PP وPE معاد تدويرها، وماستر باتش الحشو والوظيفي، ومسحوق كربونات الكالسيوم بأسعار المصنع مع الشحن لمصنعك."
+  },
+  "ms": {
+   "title": "Bahan Mentah Plastik dari China | Ship Your Cart",
+   "description": "Butiran PP & PE kitar semula, masterbatch pengisi dan berfungsi serta serbuk kalsium karbonat pada harga kilang, dihantar ke kilang anda."
+  }
  }
 }
