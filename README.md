@@ -17,5 +17,6 @@ Migrated from Webflow in October 2026 (same design, content and URLs, in English
 - Add a team member: `insert into public.admins (email) values ('name@example.com');` (lowercase).
 - `assets/account.js`: sign up / sign in / forgot password, address with customer code, parcels with photos, request shipment (with GCC air estimate), shipments with payment link and tracking, profile.
 - `assets/admin.js` (`/admin/`, Arabic): receive a parcel by customer code (weight, size, photos), customers list, shipments (price, Stripe payment link, status, tracking) with ready WhatsApp messages.
+- `supabase/schema_v11_remote_markup.sql`: flat profit % (default 50) for the expensive Aramex zones 6, 7 and 8 (Egypt, Africa, Levant, Latin America, non-contract Europe…), listed in `carrier_remote_zones`. Edit the % in admin → الأسعار.
 - Prices used for the estimate: `RATES` in `assets/account.js` (keep in sync with `src/pages/pricing.*.html`).
 - Warehouse address: `ADDR` in `assets/account.js`.
