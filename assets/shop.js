@@ -9,19 +9,19 @@
         to:'Country',name:'Recipient name',phone:'Recipient phone',addr:'Address',city:'City',ship:'Shipping',total:'Total',note:'Note (optional)',
         pay:'Continue to payment',signin:'Sign in or create a free account to order. Your cart is saved.',signup:'Create free account',login:'Sign in',
         noship:'No instant shipping price for this country yet. Choose "Send it to my Malaysian address", or message us.',err:'Something went wrong: ',load:'Loading…',weight:'Estimated weight',fill:'Please fill in the recipient details.',
-        loaded:'Could not load the shop. Please try again.',all:'All',cats:{coffee:'Coffee',raw:'Cosmetic raw materials'},cmin:'Coffee: minimum {n} bags',cmore:'Add {n} more coffee bags'},
+        loaded:'Could not load the shop. Please try again.',all:'All',cats:{coffee:'OLDTOWN Coffee',phyto:'PhytoScience',raw:'Cosmetic raw materials'},cmin:'Coffee: minimum {n} bags',cmore:'Add {n} more coffee bags'},
     ar:{add:'أضف',min:'أقل طلب: {n} قطع',more:'أضف {n} قطع عشان تطلب',items:'قطع',sub:'المنتجات',checkout:'إتمام الطلب',empty:'المنتجات قريباً. راسلنا واتساب للأسعار.',
         how:'كيف تبي طلبك؟',direct:'اشحنه لعنواني الحين',direct_d:'سعر واحد للمنتجات والشحن من الباب إلى الباب.',wh:'أرسله لعنواني في ماليزيا',wh_d:'ادفع قيمة المنتجات الحين، واشحنها بعدين مع طلباتك الثانية.',
         to:'الدولة',name:'اسم المستلم',phone:'جوال المستلم',addr:'العنوان',city:'المدينة',ship:'الشحن',total:'الإجمالي',note:'ملاحظة (اختياري)',
         pay:'كمّل للدفع',signin:'سجّل دخول أو افتح حساب مجاني عشان تطلب. سلتك محفوظة.',signup:'افتح حساب مجاني',login:'تسجيل الدخول',
         noship:'ما عندنا سعر شحن فوري لهذي الدولة للحين. اختار "أرسله لعنواني في ماليزيا" أو راسلنا.',err:'صار خطأ: ',load:'جاري التحميل…',weight:'الوزن التقريبي',fill:'اكتب بيانات المستلم.',
-        loaded:'ما قدرنا نحمّل المتجر. جرّب مرة ثانية.',all:'الكل',cats:{coffee:'القهوة',raw:'مواد خام للتجميل'},cmin:'القهوة: أقل طلب {n} أكياس',cmore:'أضف {n} أكياس قهوة كمان'},
+        loaded:'ما قدرنا نحمّل المتجر. جرّب مرة ثانية.',all:'الكل',cats:{coffee:'قهوة أولد تاون',phyto:'فايتو ساينس',raw:'مواد خام للتجميل'},cmin:'القهوة: أقل طلب {n} أكياس',cmore:'أضف {n} أكياس قهوة كمان'},
     ms:{add:'Tambah',min:'Pesanan minimum: {n} item',more:'Tambah {n} lagi untuk memesan',items:'item',sub:'Produk',checkout:'Teruskan',empty:'Produk akan datang. Hubungi kami di WhatsApp untuk harga.',
         how:'Bagaimana anda mahu?',direct:'Hantar ke alamat saya sekarang',direct_d:'Satu harga untuk produk dan penghantaran pintu ke pintu.',wh:'Hantar ke alamat Malaysia saya',wh_d:'Bayar produk sekarang, hantar kemudian bersama pesanan lain.',
         to:'Negara',name:'Nama penerima',phone:'Telefon penerima',addr:'Alamat',city:'Bandar',ship:'Penghantaran',total:'Jumlah',note:'Nota (pilihan)',
         pay:'Teruskan ke pembayaran',signin:'Log masuk atau buka akaun percuma untuk memesan. Troli anda disimpan.',signup:'Buka akaun percuma',login:'Log masuk',
         noship:'Tiada harga penghantaran segera untuk negara ini lagi. Pilih "Hantar ke alamat Malaysia saya", atau hubungi kami.',err:'Ralat: ',load:'Memuatkan…',weight:'Anggaran berat',fill:'Sila isi butiran penerima.',
-        loaded:'Kedai tidak dapat dimuatkan. Cuba lagi.',all:'Semua',cats:{coffee:'Kopi',raw:'Bahan mentah kosmetik'},cmin:'Kopi: minimum {n} beg',cmore:'Tambah {n} beg kopi lagi'}
+        loaded:'Kedai tidak dapat dimuatkan. Cuba lagi.',all:'Semua',cats:{coffee:'Kopi OLDTOWN',phyto:'PhytoScience',raw:'Bahan mentah kosmetik'},cmin:'Kopi: minimum {n} beg',cmore:'Tambah {n} beg kopi lagi'}
   }[L];
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function rm(n){return 'RM '+Number(n).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})}
