@@ -58,5 +58,35 @@
    "desc": "From white coffee to modest fashion and cosmetic raw materials: the most popular Malaysian products, plus tips before you order.",
    "read": "4 min"
   }
+ },
+ {
+  "slug": "consolidate-orders-save-shipping",
+  "date": "2026-12-29",
+  "img": "/assets/img/blog/consolidate-orders-save-shipping.jpg",
+  "ar": {
+   "title": "تجميع الطلبات بالأرقام: كم توفّر لما نجمع طلباتك في صندوق واحد",
+   "desc": "مثالين بأسعار حقيقية للسعودية والإمارات: من RM 786 إلى RM 373، وكيف نجمع طلباتك خطوة بخطوة.",
+   "read": "3 دقائق"
+  },
+  "en": {
+   "title": "Consolidation in numbers: how much you save when we combine your orders",
+   "desc": "Two real-price examples for Saudi Arabia and the UAE: from RM 786 to RM 373, and how consolidation works step by step.",
+   "read": "3 min"
+  }
+ },
+ {
+  "slug": "palm-oil-import-from-malaysia",
+  "date": "2026-12-30",
+  "img": "/assets/img/blog/palm-oil-import-from-malaysia.jpg",
+  "ar": {
+   "title": "استيراد زيت النخيل من ماليزيا: الأنواع والتعبئة وطريقة الطلب",
+   "desc": "دليل للشركات: الفرق بين الخام والأولين CP8 وCP10، طرق التعبئة، المستندات، ووش ترسل لنا عشان عرض السعر.",
+   "read": "4 دقائق"
+  },
+  "en": {
+   "title": "Importing palm oil from Malaysia: types, packing and how to order",
+   "desc": "A guide for businesses: crude vs olein CP8 and CP10, packing options, documents, and what to send us for a quotation.",
+   "read": "4 min"
+  }
  }
 ]
