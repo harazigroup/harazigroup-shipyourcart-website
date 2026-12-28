@@ -88,5 +88,20 @@
    "desc": "A guide for businesses: crude vs olein CP8 and CP10, packing options, documents, and what to send us for a quotation.",
    "read": "4 min"
   }
+ },
+ {
+  "slug": "gaharu-tea-malaysia",
+  "date": "2026-12-31",
+  "img": "/assets/img/blog/gaharu-tea-malaysia.jpg",
+  "ar": {
+   "title": "شاي الغاهارو (العود) الماليزي: وش هو وكيف تطلبه",
+   "desc": "وش هو شاي الغاهارو، وأشكاله، وكيف تطلبه من ماليزيا: علبة لك بخدمة نشتري عنك أو كميات لمحلك مع عيّنات أول.",
+   "read": "4 دقائق"
+  },
+  "en": {
+   "title": "Malaysian gaharu (agarwood) tea: what it is and how to order it",
+   "desc": "What gaharu tea is, the forms it comes in, and how to order it from Malaysia: a few boxes with Buy for Me, or quantities for your shop with samples first.",
+   "read": "4 min"
+  }
  }
 ]
