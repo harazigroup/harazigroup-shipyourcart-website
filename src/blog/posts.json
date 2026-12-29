@@ -103,5 +103,20 @@
    "desc": "What gaharu tea is, the forms it comes in, and how to order it from Malaysia: a few boxes with Buy for Me, or quantities for your shop with samples first.",
    "read": "4 min"
   }
+ },
+ {
+  "slug": "oldtown-white-coffee",
+  "date": "2027-01-01",
+  "img": "/assets/img/blog/oldtown-white-coffee.jpg",
+  "ar": {
+   "title": "قهوة أولد تاون البيضاء: النكهات وطريقة الطلب",
+   "desc": "8 نكهات من قهوة أولد تاون الماليزية البيضاء، السعر وأقل طلب، وكم توصلك 6 أكياس للسعودية والإمارات.",
+   "read": "4 دقائق"
+  },
+  "en": {
+   "title": "OLDTOWN White Coffee: the flavours and how to order",
+   "desc": "The 8 OLDTOWN Malaysian white coffee flavours in our shop, the price and minimum order, and what 6 bags cost delivered to Saudi Arabia and the UAE.",
+   "read": "4 min"
+  }
  }
 ]
