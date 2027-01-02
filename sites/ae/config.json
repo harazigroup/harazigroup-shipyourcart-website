@@ -1,0 +1,98 @@
+{
+ "_note": "Ship Your Cart UAE (shipyourcart.ae). Build: SITE_PROFILE=ae python3 build.py -> public-ae/. Pages not in sites/ae/src are taken from src/ and passed through 'replace' and the RM -> AED conversion below.",
+ "site": "https://shipyourcart.ae",
+ "out": "public-ae",
+ "langs": [
+  "en",
+  "ar"
+ ],
+ "pages": [
+  "home",
+  "shop-and-ship",
+  "buy-for-me",
+  "how-it-works",
+  "pricing",
+  "about",
+  "faq",
+  "contact",
+  "prohibited-items",
+  "shipping-policy",
+  "refund-policy"
+ ],
+ "wa": "60107070190",
+ "backend": false,
+ "blog": false,
+ "admin": false,
+ "cards": false,
+ "rm_to_aed": 0.875,
+ "replace": [
+  [
+   "RM 300",
+   "AED 300"
+  ],
+  [
+   "RM 30",
+   "AED 30"
+  ],
+  [
+   "Malaysian ringgit (RM)",
+   "UAE dirhams (AED)"
+  ],
+  [
+   "بالرينغيت الماليزي (RM)",
+   "بالدرهم الإماراتي (AED)"
+  ],
+  [
+   "info@shipyourcart.com.my",
+   "info@shipyourcart.ae"
+  ],
+  [
+   "href=\"/shop/\"",
+   "href=\"/shop-and-ship/\""
+  ],
+  [
+   "href=\"/ar/shop/\"",
+   "href=\"/ar/shop-and-ship/\""
+  ],
+  [
+   "to the GCC and the Middle East",
+   "to the UAE"
+  ],
+  [
+   "to the GCC and the Middle",
+   "to the UAE and the Middle"
+  ],
+  [
+   "in the GCC and worldwide",
+   "anywhere in the UAE"
+  ],
+  [
+   "10 رنجت لكل كيلو",
+   "9 دراهم لكل كيلو"
+  ],
+  [
+   "على شحنات الخليج والشرق الأوسط",
+   "على الشحنات للإمارات"
+  ],
+  [
+   "We ship from Malaysia to most countries, including the Gulf, and we also import into Malaysia. Ask us about your destination.",
+   "This site serves customers in the UAE: we deliver to every emirate. For other countries, visit shipyourcart.com.my."
+  ],
+  [
+   "نشحن من ماليزيا إلى أغلب الدول ومنها دول الخليج، ونستورد أيضاً إلى ماليزيا. اسألنا عن بلدك.",
+   "هذا الموقع لعملائنا في الإمارات: نوصل لكل الإمارات. للدول الثانية زوروا shipyourcart.com.my."
+  ],
+  [
+   "في الخليج والعالم",
+   "في أي مكان في الإمارات"
+  ],
+  [
+   "our Kuala Lumpur address, and we ship it to you in one box",
+   "our Malaysian address, and we deliver it to you in the UAE in one box"
+  ],
+  [
+   "إلى عنواننا في كوالالمبور، ونحن نشحنه لك في صندوق واحد",
+   "إلى عنواننا في ماليزيا، ونوصله لك في الإمارات في صندوق واحد"
+  ]
+ ]
+}

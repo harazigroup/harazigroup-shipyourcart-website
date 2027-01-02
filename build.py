@@ -23,6 +23,27 @@ SUPABASE_KEY = 'sb_publishable_gQveLo1t1IwFtuda2gOxpg_NxsCrWHg'
 SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js'
 # Stripe publishable key (pk_live_... — public). Empty = use the payment link set in the admin page.
 STRIPE_PK = 'pk_live_51RrCUh0XHIOHPnxGxHo2KGulu5p4iYkxlyVf1k9uWjbE0qP0fB2rbPQQi1Mdvm8xPr8YLrmZl9QUBvQE8PcXuJuc00SXtEERut'
+# ---------- site profile: SITE_PROFILE=ae builds the UAE site from sites/ae (see sites/ae/config.json) ----------
+PROFILE = os.environ.get('SITE_PROFILE', 'my')
+PCFG = {}
+OVR = None
+WA_NUM = '60107070190'
+if PROFILE != 'my':
+    PCFG = json.load(open(os.path.join(ROOT, 'sites', PROFILE, 'config.json'), encoding='utf-8'))
+    OVR = os.path.join(ROOT, 'sites', PROFILE, 'src')
+    SITE = PCFG['site']
+    OUT = os.path.join(ROOT, PCFG['out'])
+    LANGS = [l for l in LANGS if l[0] in PCFG['langs']]
+    PAGES = PCFG['pages']
+    WA_NUM = PCFG.get('wa', WA_NUM)
+    if not PCFG.get('backend', True):
+        SUPABASE_URL = SUPABASE_KEY = STRIPE_PK = ''
+    _m = os.path.join(OVR, 'pages.json')
+    if os.path.exists(_m):
+        for k, v in json.load(open(_m, encoding='utf-8')).items():
+            META.setdefault(k, {}).update(v)
+HAS_BACKEND = bool(SUPABASE_URL)
+
 def _ver():
     import hashlib
     h = hashlib.sha1()
@@ -34,7 +55,23 @@ def _ver():
 VER = _ver()  # changes whenever a CSS/JS file changes, so browsers fetch the new version
 
 def read(*p):
-    return open(os.path.join(SRC, *p), encoding='utf-8').read()
+    if OVR and os.path.exists(os.path.join(OVR, *p)):
+        return open(os.path.join(OVR, *p), encoding='utf-8').read()
+    return transform(open(os.path.join(SRC, *p), encoding='utf-8').read())
+
+def transform(t):
+    # profile text changes for pages taken from src/: fixed replacements, then RM -> AED
+    if not PCFG:
+        return t
+    for a, b in PCFG.get('replace', []):
+        t = t.replace(a, b)
+    r = PCFG.get('rm_to_aed')
+    if r:
+        import math
+        t = re.sub(r'RM ?([0-9][0-9,]*)', lambda m: 'AED {:,}'.format(math.ceil(int(m.group(1).replace(',', '')) * r)), t)
+    if WA_NUM != '60107070190':
+        t = t.replace('60107070190', WA_NUM)
+    return t
 
 def path_of(slug, prefix):
     return (prefix + '/') if slug == 'home' else '%s/%s/' % (prefix, slug)
@@ -84,7 +121,7 @@ def lang_switch(slug, lang):
         '<a href="%s" hreflang="%s"%s>%s</a>' % (path_of(slug, p), h, ' class="on"' if l == lang else '', lab)
         for l, p, h, _, lab in LANGS) + '</nav>'
 
-WA = ('<a class="syc-wa" href="https://wa.me/60107070190" target="_blank" rel="noopener" aria-label="WhatsApp">'
+WA = ('<a class="syc-wa" href="https://wa.me/' + WA_NUM + '" target="_blank" rel="noopener" aria-label="WhatsApp">'
       '<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>')
 
 def build_page(slug, lang, prefix, hl, d):
@@ -94,15 +131,24 @@ def build_page(slug, lang, prefix, hl, d):
 
 def fill(body, lang, prefix):
     nav = read('partials', 'nav.%s.html' % lang)
-    nav = re.sub(r'<a class="syc-hbtn"[^>]*>.*?</a>',
-                 '<a class="syc-hbtn" href="%s/account/" data-acct>%s</a>' % (prefix, UI[lang]['acct']), nav, flags=re.S)
+    if HAS_BACKEND:
+        nav = re.sub(r'<a class="syc-hbtn"[^>]*>.*?</a>',
+                     '<a class="syc-hbtn" href="%s/account/" data-acct>%s</a>' % (prefix, UI[lang]['acct']), nav, flags=re.S)
     nav = nav.replace('<header class="syc-hdr">', '<header class="syc-hdr" id="top">', 1)
     body = body.replace('{{nav}}', nav)
     body = body.replace('{{cta}}', read('partials', 'cta.%s.html' % lang))
     body = body.replace('{{footer}}', read('partials', 'footer.%s.html' % lang))
-    body = body.replace('{{signup_form}}', '<div id="syc-signup" class="ac-embed"></div>')
-    body = body.replace('{{calc}}', '<div id="syc-calc" class="cl"></div>')
-    body = body.replace('{{track}}', '<div id="syc-track"></div>')
+    if HAS_BACKEND:
+        body = body.replace('{{signup_form}}', '<div id="syc-signup" class="ac-embed"></div>')
+        body = body.replace('{{calc}}', '<div id="syc-calc" class="cl"></div>')
+        body = body.replace('{{track}}', '<div id="syc-track"></div>')
+    else:
+        # no customer accounts yet: registration and quotes go through WhatsApp
+        wa = 'https://wa.me/%s?text=%s' % (WA_NUM, {'ar': '%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AC%D9%84%20%D9%88%D8%A2%D8%AE%D8%B0%20%D8%B9%D9%86%D9%88%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%B2%D9%8A'}.get(lang, 'I%20want%20to%20register%20and%20get%20my%20Malaysian%20address'))
+        box = {'ar': '<div class="syc-box" style="text-align:center"><h3 class="syc-box-h">سجّل عبر الواتساب</h3><p class="syc-p">أرسل لنا اسمك ورقمك، ونرسل لك عنوانك في ماليزيا مع كودك الخاص خلال دقائق.</p><a class="syc-btn" href="%s" target="_blank" rel="noopener">سجّل عبر الواتساب</a></div>',
+               }.get(lang, '<div class="syc-box" style="text-align:center"><h3 class="syc-box-h">Register on WhatsApp</h3><p class="syc-p">Send us your name and number and we will send you your Malaysian address with your own customer code within minutes.</p><a class="syc-btn" href="%s" target="_blank" rel="noopener">Register on WhatsApp</a></div>') % wa
+        body = body.replace('{{signup_form}}', box).replace('{{calc}}', '').replace('{{track}}', '')
+        body = re.sub(r'href="(/ar|/ms-my)?/account/[^"]*"', 'href="%s" target="_blank" rel="noopener"' % wa, body)
     body = body.replace('{{shop}}', '<div id="syc-shop"></div>')
     return body
 
@@ -115,7 +161,7 @@ def finish(page, body, slug, lang, prefix, out):
         page += '\n<script src="/assets/calc.js?v=%s" defer></script>' % VER
     if slug == 'shop':
         page += '\n<script src="%s" defer></script>\n<script src="/assets/shop.js?v=%s" defer></script>' % (SUPABASE_JS, VER)
-    if slug in ('account', 'shop-and-ship'):
+    if slug in ('account', 'shop-and-ship') and HAS_BACKEND:
         if slug == 'account' and STRIPE_PK:
             page += '\n<script src="https://js.stripe.com/v3/"></script>'
         page += '\n<script src="%s" defer></script>\n<script src="/assets/account.js?v=%s" defer></script>' % (SUPABASE_JS, VER)
@@ -273,13 +319,22 @@ def main():
     for slug in PAGES:
         for lang, prefix, hl, d, _ in LANGS:
             build_page(slug, lang, prefix, hl, d)
+    if PCFG.get('admin', True):
+        build_admin()
+    if PCFG.get('cards', True):
+        build_cards()
+    if PCFG.get('blog', True):
+        build_blog()
+    finish_site()
+
+def build_admin():
     # admin (Arabic, not indexed)
     a = read('admin.html').replace('{{VER}}', VER).replace('{{SUPABASE_JS}}', SUPABASE_JS)
     a = a.replace('{{URL}}', SUPABASE_URL).replace('{{KEY}}', SUPABASE_KEY)
     os.makedirs(os.path.join(OUT, 'admin'))
     open(os.path.join(OUT, 'admin', 'index.html'), 'w', encoding='utf-8').write(a)
-    build_cards()
-    build_blog()
+
+def finish_site():
     # 404
     n = read('404.html')
     open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(n)
@@ -290,9 +345,9 @@ def main():
             continue
         for _, p, _, _, _ in LANGS:
             urls.append('<url><loc>%s%s</loc><lastmod>%s</lastmod></url>' % (SITE, path_of(slug, p), date.today().isoformat()))
-    for _, p, _, _, _ in LANGS:
+    for _, p, _, _, _ in (LANGS if PCFG.get('blog', True) else []):
         urls.append('<url><loc>%s%s/blog/</loc><lastmod>%s</lastmod></url>' % (SITE, p, max(b.get('updated', b['date']) for b in BLOG)))
-    for b in BLOG:
+    for b in (BLOG if PCFG.get('blog', True) else []):
         for l, p, _, _, _ in LANGS:
             if l in BLOG_LANGS:
                 urls.append('<url><loc>%s%s/blog/%s/</loc><lastmod>%s</lastmod></url>' % (SITE, p, b['slug'], b.get('updated', b['date'])))
@@ -302,7 +357,7 @@ def main():
     open(os.path.join(OUT, 'robots.txt'), 'w').write(
         'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /account/\nDisallow: /ar/account/\nDisallow: /ms-my/account/\n'
         'Sitemap: %s/sitemap.xml\n' % SITE)
-    print('built', len(PAGES) * len(LANGS) + 2, 'pages into public/')
+    print('built', len(PAGES) * len(LANGS), 'pages into', os.path.relpath(OUT, ROOT) + '/')
 
 if __name__ == '__main__':
     main()
